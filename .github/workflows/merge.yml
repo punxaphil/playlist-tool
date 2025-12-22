@@ -26,3 +26,10 @@ jobs:
     with:
       # Soft, Soft Adds, Slow -> Blend
       args: "--cmd merge --source 7xUa8Da5yH2PrFwLpPgAJr --source 0eHnbTUBCBaDVXibzCSymN --source 6AcvYEAjUk2aGakq3kgAEd --dest 2MPFh98by4ebR3FTLrPaoY"
+
+  merge-4:
+    uses: ./.github/workflows/playlist-tool.yml
+    secrets: inherit
+    with:
+      # Vimpeljul, God Jul -> Total Jul
+      args: "--cmd merge --source 66wazG0nogERrNwXhw6mc9 --source 37i9dQZF1DXaZMjKCB7m2q --dest 7ntkxmVgn12UQtbxjo3rFl"
