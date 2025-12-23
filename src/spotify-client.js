@@ -23,7 +23,17 @@ async function fetchPaginatedTracks(playlistId, silent = false) {
     if (!silent) console.log(`  - Successfully fetched ${tracks.length} track items for playlist ID: ${playlistId}`);
     return tracks;
   } catch (err) {
-    console.error(`Error fetching tracks for playlist ID: ${playlistId}`, err && err.message ? err.message : err);
+    const isNotFound = err?.statusCode === 404 || (err?.message && err.message.includes('Resource not found'));
+    const isSpotifyEditorial = playlistId.startsWith('37i9dQZF1');
+
+    if (isNotFound && isSpotifyEditorial) {
+      console.error(`Error fetching playlist ID: ${playlistId}`);
+      console.error(`  This appears to be a Spotify editorial/curated playlist (e.g., "God Jul", "Discover Weekly").`);
+      console.error(`  Spotify restricts API access to many of their curated playlists.`);
+      console.error(`  Workaround: Manually copy the tracks to your own playlist first, then use that as a source.`);
+    } else {
+      console.error(`Error fetching tracks for playlist ID: ${playlistId}`, err && err.message ? err.message : err);
+    }
     throw err;
   }
 }

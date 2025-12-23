@@ -31,5 +31,5 @@ jobs:
     uses: ./.github/workflows/playlist-tool.yml
     secrets: inherit
     with:
-      # Vimpeljul, God Jul -> Total Jul
-      args: "--cmd merge --source 66wazG0nogERrNwXhw6mc9 --source 37i9dQZF1DXaZMjKCB7m2q --dest 7ntkxmVgn12UQtbxjo3rFl"
+      # Vimpeljul, God Jul (User Copy) -> Total Jul
+      args: "--cmd merge --source 66wazG0nogERrNwXhw6mc9 --source 4Sqjf0e8JD4Bh8Ei8zqZYx --dest 7ntkxmVgn12UQtbxjo3rFl"
