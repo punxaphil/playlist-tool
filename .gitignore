@@ -1,2 +1,8 @@
 node_modules
 .idea
+.lists.yaml
+.lists.yml
+.suggest-history.json
+.suggest-queue.json
+.env
+generated/
