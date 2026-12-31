@@ -33,3 +33,10 @@ jobs:
     with:
       # Vimpeljul, God Jul (User Copy) -> Total Jul
       args: "--cmd merge --source 66wazG0nogERrNwXhw6mc9 --source 4Sqjf0e8JD4Bh8Ei8zqZYx --dest 7ntkxmVgn12UQtbxjo3rFl"
+
+  merge-5:
+    uses: ./.github/workflows/playlist-tool.yml
+    secrets: inherit
+    with:
+      # Värdig Sommar, Sommar Adds -> Sommar
+      args: "--cmd merge --source 1tX0u9HgOp1MrN3U9sLxtD --source 4Ob9zoKwKAG6D8CFoDMbYQ --dest 4bKtaRR9Fz5ZsRFBkG6Mru"
