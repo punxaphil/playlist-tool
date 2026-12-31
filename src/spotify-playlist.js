@@ -1,5 +1,5 @@
 const { API_LIMIT } = require('./constants');
-const { spotifyApi, getAllTracks } = require('./spotify-client');
+const { spotifyApi } = require('./spotify-client');
 
 async function removeTracksInChunks(playlistId, trackUris) {
   console.log(`Removing ${trackUris.length} tracks from playlist ID: ${playlistId}`);
@@ -13,13 +13,11 @@ async function removeTracksInChunks(playlistId, trackUris) {
 
 async function clearPlaylist(playlistId) {
   console.log(`Clearing playlist ID: ${playlistId}`);
-  const tracks = await getAllTracks(playlistId);
-  if (tracks.length === 0) {
-    console.log('  - Playlist is already empty. Nothing to clear.');
-    return;
-  }
-  const trackUris = tracks.map(track => ({ uri: track.uri }));
-  await removeTracksInChunks(playlistId, trackUris);
+  // Replace with an empty list instead of removing track by track:
+  // unavailable/local tracks in the playlist have URIs Spotify rejects
+  // on removal ("Invalid base62 id"), but a replace clears them too.
+  // Unconditional: a playlist of only unavailable items still needs clearing.
+  await spotifyApi.replaceTracksInPlaylist(playlistId, []);
   console.log('  - Playlist cleared successfully.');
 }
 
@@ -57,4 +55,3 @@ module.exports = {
   clearPlaylist,
   addTracksInChunks,
 };
-
